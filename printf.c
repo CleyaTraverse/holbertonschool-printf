@@ -23,6 +23,11 @@ int _printf(const char *format, ...)
 		else
 		{
 			i++;
+			if (format[i] == '\0')
+			{
+				va_end(ap);
+				return (-1);
+			}
 			if (format[i] == 'c')
 				count += _putchar(va_arg(ap, int));
 		}
