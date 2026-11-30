@@ -30,6 +30,8 @@ int _printf(const char *format, ...)
 			}
 			if (format[i] == 'c')
 				count += _putchar(va_arg(ap, int));
+			else if (format[i] == 's')
+				count += print_string(va_arg(ap, char *));
 		}
 	}
 	va_end(ap);
