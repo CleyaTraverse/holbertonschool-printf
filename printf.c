@@ -36,6 +36,11 @@ int _printf(const char *format, ...)
 				count += print_number(va_arg(ap, int));
 			else if (format[i] == '%')
 				count += _putchar('%');
+			else
+			{
+				count += _putchar('%');
+				count += _putchar(format[i]);
+			}
 		}
 	}
 	va_end(ap);
