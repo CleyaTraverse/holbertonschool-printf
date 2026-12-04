@@ -6,7 +6,7 @@
 
 int _putchar(char c);
 int _printf(const char *format, ...);
-int print_string(chars);
+int print_string(char *s);
 int print_unsigned(unsigned int u);
 int print_number(int n);
 
