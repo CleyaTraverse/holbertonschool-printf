@@ -2,17 +2,18 @@
 #include "main.h"
 
 /**
- 
-print_string - prints a string
-@s: the string (NULL prints "(null)")*
-Return: number of characters printed*/
+ * print_string - prints a string, or (null) if s is NULL
+ * @s: the string to print
+ *
+ * Return: number of characters printed
+ */
 int print_string(char *s)
 {
-    int i;
+	int i;
 
-    if (s == NULL)
-        s = "(null)";
-    for (i = 0; s[i] != '\0'; i++)
-        _putchar(s[i]);
-    return (i);
+	if (s == NULL)
+		s = "(null)";
+	for (i = 0; s[i] != '\0'; i++)
+		_putchar(s[i]);
+	return (i);
 }
