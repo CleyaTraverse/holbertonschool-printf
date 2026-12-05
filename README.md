@@ -7,7 +7,7 @@ written as a group project at Holberton School.
 
 `_printf` produces output according to a format and writes it to
 standard output (`stdout`). It returns the number of characters
-printed (excluding the null byte used to end strings).
+printed (excluding the null byte used to end strings), just like the original printf.
 
 ## Prototype
 
@@ -45,6 +45,8 @@ For any case not specified, `_printf` behaves like the standard `printf`.
 | `main.h` | header file with the prototypes of all functions |
 | `_printf.c` | main function: reads the format and dispatches |
 | `_putchar.c` | writes one character to stdout with `write` |
+| `_print_numbers.c` | writes numbers to stdout with `write` |
+| `_print_string.`  | writes strings with `_putchar.c`  |
 | `man_3_printf` | manual page of `_printf` |
 | `AUTHORS` | list of contributors |
 
@@ -109,3 +111,39 @@ man ./man_3_printf
 
 - Sopathara Som
 - Cleya Traverse
+
+## Testing
+
+Here is the file used to test `_printf`:
+
+#include <limits.h>
+#include <stdio.h>
+#include "main.h"
+
+/**
+ * main - tests _printf against printf
+ *
+ * Return: Always 0
+ */
+int main(void)
+{
+        int len, len2;
+
+        len = _printf("Let's try to printf a simple sentence.\n");
+        len2 = printf("Let's try to printf a simple sentence.\n");
+        _printf("Length:[%d, %i]\n", len, len);
+        printf("Length:[%d, %i]\n", len2, len2);
+        _printf("Negative:[%d]\n", -762534);
+        printf("Negative:[%d]\n", -762534);
+        _printf("INT_MIN:[%d]\n", INT_MIN);
+        printf("INT_MIN:[%d]\n", INT_MIN);
+        _printf("Character:[%c]\n", 'H');
+        printf("Character:[%c]\n", 'H');
+        _printf("String:[%s]\n", "I am a string !");
+        printf("String:[%s]\n", "I am a string !");
+        _printf("Percent:[%%]\n");
+        printf("Percent:[%%]\n");
+        return (0);
+}
+
+We've also used Valgrind to test our file.
