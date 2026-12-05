@@ -125,6 +125,7 @@ Here is the file used to test `_printf`:
  *
  * Return: Always 0
  */
+
 int main(void)
 {
         int len, len2;
