@@ -16,8 +16,8 @@ and writes it to standard output.
 .PP
 The
 .I format
-string is composed of zero or more directives. Ordinary characters are
-copied unchanged to the output. A directive starts with a percent sign
+string is composed of ordinary characters and zero or more directives.
+Ordinary characters are copied unchanged to the output. A directive starts with a percent sign
 (\fB%\fR) and is followed by a conversion specifier. Each specifier
 that needs a value takes the next argument of the argument list.
 .SS Conversion specifiers
@@ -25,8 +25,8 @@ that needs a value takes the next argument of the argument list.
 .B c
 The
 .I int
-argument is converted to an
-.I unsigned char
+argument is converted to a
+.I char
 and written as a single character.
 .TP
 .B s
