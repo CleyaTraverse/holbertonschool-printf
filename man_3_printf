@@ -1,0 +1,105 @@
+.TH _PRINTF 3 "December 2026" "holbertonschool-printf" "Library Functions Manual"
+.SH NAME
+_printf \- formatted output conversion
+.SH SYNOPSIS
+.nf
+.B #include \(dqmain.h\(dq
+.PP
+.BI "int _printf(const char *" format ", ...);"
+.fi
+.SH DESCRIPTION
+The function
+.B _printf
+produces output according to a
+.I format
+and writes it to standard output.
+.PP
+The
+.I format
+string is composed of zero or more directives. Ordinary characters are
+copied unchanged to the output. A directive starts with a percent sign
+(\fB%\fR) and is followed by a conversion specifier. Each specifier
+that needs a value takes the next argument of the argument list.
+.SS Conversion specifiers
+.TP
+.B c
+The
+.I int
+argument is converted to an
+.I unsigned char
+and written as a single character.
+.TP
+.B s
+The
+.I char *
+argument is a string whose characters are written, up to but not
+including the terminating null byte. If the argument is a null pointer,
+the string
+.B (null)
+is written instead.
+.TP
+.B d, i
+The
+.I int
+argument is written as a signed decimal number. A minus sign is written
+first if the number is negative. Both specifiers give the same output.
+The smallest value of an
+.I int
+is handled correctly.
+.TP
+.B %
+A percent sign is written. No argument is consumed.
+.PP
+If the character after the percent sign is not one of the specifiers
+above, a percent sign followed by that character is written and no
+argument is consumed.
+.PP
+Flags, field width, precision and length modifiers are not handled.
+.SH RETURN VALUE
+Upon success, the number of characters printed (excluding the null byte
+used to end output to strings) is returned.
+.PP
+If
+.I format
+is a null pointer, or if it ends with a lone percent sign, \-1 is
+returned. In the second case, the characters before the percent sign
+have already been written.
+.SH EXAMPLES
+The following call:
+.PP
+.nf
+_printf("Hi %c! I am %s.\en", 'A', "a string");
+.fi
+.PP
+prints:
+.PP
+.nf
+Hi A! I am a string.
+.fi
+.PP
+Printing integers and a percent sign:
+.PP
+.nf
+_printf("%d, %i, 100%%\en", 42, \-7);
+.fi
+.PP
+prints:
+.PP
+.nf
+42, \-7, 100%
+.fi
+.SH NOTES
+This function is built on
+.BR write (2)
+and the variadic argument macros of
+.BR stdarg (3).
+It does not use any buffer.
+.SH SEE ALSO
+.BR printf (3),
+.BR write (2),
+.BR stdarg (3)
+.SH BUGS
+Only the conversion specifiers listed above are handled. Their behavior
+with any other directive is limited to what is described in this page.
+.SH AUTHORS
+Sopathara Som and Cleya Traverse
